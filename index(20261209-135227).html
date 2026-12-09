@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171512">
+  <title>One Last Chapter — Duta Sekolah 2025</title>
+  <style>
+    :root{
+      --bg:#171512; --panel:#211e19; --cream:#eee5d5; --muted:#b7aa96;
+      --gold:#c7a875; --line:rgba(238,229,213,.16);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto;position:relative;z-index:1}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font-family:Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+    .nav strong{color:var(--cream);font-weight:500}
+    .hero{min-height:88vh;display:grid;align-items:center;padding:90px 0 100px;position:relative}
+    .eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    h1{font-size:clamp(58px,10vw,132px);line-height:.88;font-weight:400;letter-spacing:-.065em;margin:28px 0}
+    h1 em{color:var(--gold);font-weight:400}
+    .hero-copy{max-width:510px;color:var(--muted);font-size:18px;line-height:1.8}
+    .hero-bottom{display:flex;align-items:center;gap:22px;margin-top:44px;font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+    .line{width:58px;height:1px;background:var(--gold)}
+    .hero-mark{position:absolute;right:3%;bottom:12%;width:min(27vw,300px);aspect-ratio:1;border:1px solid rgba(199,168,117,.28);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:clamp(42px,7vw,90px);opacity:.75}
+    .hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid rgba(199,168,117,.2);border-radius:50%;inset:13%}
+    .hero-mark:after{inset:27%}
+    section{padding:90px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:36px}
+    .section-head h2{font-size:clamp(36px,6vw,66px);font-weight:400;letter-spacing:-.045em;margin:12px 0 0}
+    .section-head p{max-width:300px;color:var(--muted);font:13px/1.8 Arial,sans-serif}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .photo{position:relative;overflow:hidden;background:#29251f;border:1px solid var(--line);cursor:pointer;min-height:180px;aspect-ratio:4/5}
+    .photo:nth-child(7n+2),.photo:nth-child(7n+5){aspect-ratio:3/4}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82);transition:transform .7s,filter .7s}
+    .photo:hover img{transform:scale(1.045);filter:saturate(1)}
+    .photo .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8f816e;text-align:center;padding:12px}
+    .photo .placeholder b{font:10px Arial,sans-serif;letter-spacing:.18em}
+    .photo .placeholder span{font-size:28px;color:var(--gold);opacity:.7}
+    .photo.loaded .placeholder{display:none}
+    .photo:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+    .photo small{position:absolute;bottom:12px;left:13px;z-index:2;font:10px Arial,sans-serif;letter-spacing:.16em;color:#f1e8da}
+    .letter{background:var(--panel);border:1px solid var(--line);padding:clamp(28px,6vw,75px);position:relative}
+    .letter:before{content:"“";position:absolute;top:5px;right:30px;font-size:130px;color:rgba(199,168,117,.16);line-height:1}
+    .letter h2{font-size:clamp(35px,6vw,62px);font-weight:400;margin:15px 0 35px;letter-spacing:-.04em}
+    .letter p{font-size:clamp(16px,2vw,19px);line-height:1.95;color:#d4c9b8;max-width:780px;margin:0 0 20px}
+    .letter .sign{margin-top:36px;color:var(--gold);font-style:italic}
+    .closing{text-align:center;padding:120px 0 100px}
+    .closing h2{font-size:clamp(40px,8vw,88px);font-weight:400;line-height:1.05;letter-spacing:-.05em;max-width:850px;margin:25px auto}
+    .closing h2 em{color:var(--gold)}
+    .closing p{color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    footer{border-top:1px solid var(--line);padding:25px 0 40px;color:#8e8374;font:10px Arial,sans-serif;letter-spacing:.15em;text-align:center}
+    .music{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;align-items:center;gap:10px;background:#28231d;border:1px solid rgba(199,168,117,.45);border-radius:50px;padding:10px 15px;color:var(--cream);font:11px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 30px #0005}
+    .music .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .music.playing .dot{animation:pulse 1.2s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(199,168,117,.15)}}
+    .lightbox{position:fixed;inset:0;background:rgba(8,7,6,.94);z-index:20;display:none;align-items:center;justify-content:center;padding:25px}
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:min(100%,1000px);max-height:85vh;object-fit:contain}
+    .lightbox button{position:absolute;top:20px;right:24px;background:none;border:0;color:white;font-size:34px;cursor:pointer}
+    .hint{color:#988b79;font:11px/1.7 Arial,sans-serif;margin-top:18px}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 30px,600px)}.hero{min-height:78vh;padding:70px 0}
+      .hero-mark{right:0;bottom:8%;width:150px;opacity:.4}.hero-copy{font-size:16px;max-width:420px}
+      section{padding:65px 0}.gallery{grid-template-columns:repeat(2,1fr);gap:9px}
+      .photo{min-height:145px}.section-head{display:block}.section-head p{margin-top:15px}
+      .nav{font-size:9px}.letter{padding:28px 23px}.closing{padding:85px 0}
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="musik.mp4" loop preload="none"></audio>
+  <button class="music" id="musicBtn" type="button" aria-label="Putar atau jeda musik">
+    <span class="dot"></span><span id="musicLabel">PUTAR MUSIK</span>
+  </button>
+
+  <header class="wrap nav">
+    <strong>SMANSABA · DUTA 2025</strong>
+    <span>Our final chapter</span>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">A year to remember · 2025</div>
+        <h1>One Last<br><em>Chapter.</em></h1>
+        <p class="hero-copy">Satu perjalanan, begitu banyak cerita. Tentang pertemuan, perjuangan, tawa, air mata, dan orang-orang yang pernah membuat satu tahun terasa begitu berarti.</p>
+        <div class="hero-bottom"><span class="line"></span><span>Untuk semua yang pernah ada di dalamnya</span></div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">✳</div>
+    </div>
+
+    <section class="wrap" id="memories">
+      <div class="section-head">
+        <div><div class="eyebrow">The moments we keep</div><h2>Our Memories.</h2></div>
+        <p>23 potongan waktu yang mungkin sederhana, tetapi akan selalu punya tempatnya sendiri.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="hint">Ganti file foto-01.jpg sampai foto-23.jpg dengan foto kalian. Simpan semuanya dalam folder yang sama dengan index.html.</p>
+    </section>
+
+    <section class="wrap" id="letter">
+      <div class="letter">
+        <div class="eyebrow">A letter from the heart</div>
+        <h2>Untuk satu tahun<br>yang tak terlupakan.</h2>
+        <p>Assalamualaikum, Kang, Teh, dan semuanya.</p>
+        <p>Rasanya masih agak sulit percaya kalau hari ini kita sudah sampai di penghujung perjalanan. Rasanya baru kemarin kita dipertemukan, mulai mengenal satu sama lain, melewati berbagai proses, sampai akhirnya hari ini kita harus menyerahkan apa yang selama ini kita jalani bersama.</p>
+        <p>Kalau mengingat semuanya dari awal, ada begitu banyak hal yang sudah kita lewati. Sejak Grand Final 2025, ada kebahagiaan yang pernah saya rasakan, harapan yang sempat tumbuh begitu tinggi, dan kecewa yang tidak mudah dijelaskan. Ada hal-hal yang membutuhkan waktu cukup lama untuk bisa saya terima. Tapi ternyata, sejauh apa pun kita ingin mengulang masa lalu, waktu tetap membawa kita sampai ke hari ini.</p>
+        <p>Dan sekarang, saya justru ingin berterima kasih. Kepada setiap orang yang pernah hadir, membantu, menemani, mengingatkan, bahkan kepada mereka yang tanpa sadar pernah memberikan pelajaran melalui hal-hal yang tidak menyenangkan. Terima kasih sudah menjadi bagian dari satu tahun yang begitu penuh cerita. Kita mungkin tidak selalu sejalan, tidak selalu sepemikiran, bahkan pernah saling kecewa. Tapi saya harap, semua itu tidak membuat kita lupa bahwa kita pernah berjuang dan tumbuh bersama.</p>
+        <p>Untuk Rafii, saya sama sekali tidak keberatan, ya. Tidak ada yang perlu terlalu kamu pikirkan atau sesali. Terima kasih sudah mau menyampaikan semuanya dengan jujur. Kita semua punya kekurangan, punya masa sulit, dan punya cara masing-masing dalam menghadapi sesuatu. Jangan terlalu keras sama diri sendiri. Semoga setelah ini kita bisa sama-sama menjadi pribadi yang lebih baik.</p>
+        <p>Untuk Kang Marwan, Teh Hilma, Zaskia, Kang Andi, Mutia, Fadil, Dini, Vivi, dan semuanya, terima kasih sudah pernah menjadi bagian dari cerita ini. Khususnya Kang Mpud selaku penanggung jawab, terima kasih banyak atas waktu, tenaga, kesabaran, dan tanggung jawab yang sudah diberikan untuk kita. Maaf kalau selama ini saya pernah merepotkan, banyak bertanya, atau justru menambah beban di tengah tanggung jawab yang sudah begitu banyak. Saya tahu tidak mudah mengurus banyak orang dengan isi kepala dan karakter yang berbeda-beda.</p>
+        <p>Untuk semuanya, saya juga minta maaf. Mungkin ada ucapan yang pernah menyakiti, sikap yang kurang menyenangkan, atau tindakan yang tanpa saya sadari membuat kalian kecewa. Saya bukan orang yang selalu benar, dan saya pun masih banyak belajar. Kalau selama perjalanan ini ada hal dari diri saya yang kurang berkenan, semoga kalian berkenan memaafkannya.</p>
+        <p>Ada satu hal yang belakangan ini saya sadari: ternyata yang paling berharga dari sebuah perjalanan bukan hanya tentang apa yang berhasil kita dapatkan di akhir, melainkan siapa saja yang pernah berjalan bersama kita sampai ke sana. Selempang mungkin suatu saat akan disimpan, jabatan akan berganti, foto-foto akan menjadi kenangan, dan kesibukan yang dahulu mempertemukan kita mungkin tidak akan terulang lagi. Tetapi cerita tentang bagaimana kita pernah menjadi bagian dari satu sama lain, semoga tetap punya tempat tersendiri.</p>
+        <p>Mungkin setelah ini kita akan kembali sibuk dengan kehidupan masing-masing. Tidak ada lagi kewajiban untuk berkumpul, tidak ada lagi agenda yang mengharuskan kita bertemu, dan mungkin perlahan kita akan semakin jarang bertukar kabar. Tapi kalau suatu hari nanti kita berpapasan, saya harap kita masih bisa saling menyapa, saling tersenyum, dan mengingat bahwa dahulu kita pernah menjadi bagian dari keluarga yang sama.</p>
+        <p>Terima kasih karena sudah menjadi bagian dari perjalanan saya. Saya tidak akan mengatakan bahwa satu tahun ini selalu indah, sebab kita sama-sama tahu ada banyak hal yang tidak mudah. Tetapi saya juga tidak ingin mengatakan bahwa semuanya sia-sia. Dari tempat ini, saya belajar banyak hal yang mungkin tidak akan pernah saya dapatkan di tempat lain.</p>
+        <p>Semoga suatu hari nanti, ketika kita melihat kembali foto-foto kebersamaan ini, yang pertama kali muncul bukan lagi siapa yang pernah salah atau siapa yang pernah terluka, melainkan betapa berharganya kesempatan karena kita pernah dipertemukan.</p>
+        <p class="sign">Terima kasih untuk satu tahun yang tidak selalu mudah, tetapi begitu berarti.</p>
+        <p>Jaga diri baik-baik, Kang, Teh, dan semuanya. Kalian pernah menjadi bagian dari perjalanan yang akan selalu saya ingat.</p>
+        <p class="sign">— Salah satu bagian kecil dari keluarga Duta Sekolah SMAN 1 Batujaya 2025.</p>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <div class="eyebrow">Until our paths cross again</div>
+      <h2>We may leave the stage,<br><em>but never the memories.</em></h2>
+      <p>Duta Sekolah · SMAN 1 Batujaya · 2025</p>
+    </section>
+  </main>
+
+  <footer class="wrap">MADE OF MEMORIES · ONE LAST CHAPTER</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan">
+    <button id="closeLightbox" aria-label="Tutup">&times;</button>
+    <img id="lightboxImg" alt="Foto kenangan Duta Sekolah">
+  </div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    for (let i = 1; i <= 23; i++) {
+      const number = String(i).padStart(2, '0');
+      const card = document.createElement('div');
+      card.className = 'photo';
+      card.innerHTML = `<div class="placeholder"><span>✳</span><b>MEMORY ${number}</b></div><small>FRAME ${number}</small>`;
+      const img = new Image();
+      img.src = `foto-${number}.jpg`;
+      img.alt = `Kenangan Duta Sekolah 2025 nomor ${i}`;
+      img.onload = () => { card.prepend(img); card.classList.add('loaded'); };
+      img.onerror = () => {};
+      card.addEventListener('click', () => {
+        if (!img.complete || !img.naturalWidth) return;
+        document.getElementById('lightboxImg').src = img.src;
+        document.getElementById('lightbox').classList.add('show');
+      });
+      gallery.appendChild(card);
+    }
+
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    musicBtn.addEventListener('click', async () => {
+      if (music.paused) {
+        try { await music.play(); musicBtn.classList.add('playing'); musicLabel.textContent = 'JEDA MUSIK'; }
+        catch(e) { musicLabel.textContent = 'CEK FILE MUSIK'; }
+      } else {
+        music.pause(); musicBtn.classList.remove('playing'); musicLabel.textContent = 'PUTAR MUSIK';
+      }
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    function closeLightbox(){ lightbox.classList.remove('show'); }
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
