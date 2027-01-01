@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Stickman Idea Studio — by NGONTEN AI</title>
+<style>
+:root{
+  --bg:#071426;--bg2:#0a1b31;--panel:#102440;--panel2:#132c4b;
+  --line:#244365;--blue:#2878e8;--blue2:#55a5ff;--text:#f5f8ff;
+  --muted:#a7b8ce;--soft:#7188a5;--green:#53d6a0;--yellow:#f5c66b;
+  --shadow:0 18px 50px rgba(0,0,0,.25);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(40,120,232,.17),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue2)}
+.app{max-width:1200px;margin:auto;padding:24px 28px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 24px;border-bottom:1px solid rgba(91,135,184,.18)}
+.brandline{font-size:20px;font-weight:900;letter-spacing:.12em;color:#fff}
+.brandline span{color:var(--blue2)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.ghost-btn,.icon-btn{border:1px solid var(--line);background:rgba(16,36,64,.75);color:var(--muted);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700}
+.ghost-btn:hover,.icon-btn:hover{border-color:var(--blue2);color:#fff}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:24px;padding:42px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 12px var(--blue2)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.045em;margin:14px 0 14px;max-width:720px}
+h1 em{font-style:normal;color:var(--blue2)}
+.hero p{max-width:620px;color:var(--muted);line-height:1.7;margin:0;font-size:15px}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:190px;position:relative}
+.art-glow{position:absolute;width:190px;height:150px;background:rgba(40,120,232,.19);filter:blur(45px);border-radius:50%}
+.stickman{position:relative;width:150px;height:170px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:16px 0 16px}
+.section-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.counter{font-size:12px;color:var(--soft);white-space:nowrap}
+.genre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.genre-card{position:relative;text-align:left;min-height:112px;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(19,44,75,.92),rgba(13,31,54,.96));color:var(--text);transition:.18s ease;overflow:hidden}
+.genre-card:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-45px;top:-55px;background:rgba(40,120,232,.08);transition:.18s}
+.genre-card:hover{transform:translateY(-2px);border-color:#3f83d3}
+.genre-card.selected{border-color:var(--blue2);background:linear-gradient(145deg,rgba(30,76,130,.65),rgba(13,31,54,.98));box-shadow:0 0 0 1px rgba(85,165,255,.18),0 10px 28px rgba(0,0,0,.14)}
+.genre-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.genre-number{font-size:10px;color:#7f9abb;font-weight:800;letter-spacing:.12em}
+.genre-icon{width:29px;height:29px;border-radius:9px;background:rgba(40,120,232,.15);display:grid;place-items:center;color:var(--blue2);font-size:15px}
+.genre-card strong{display:block;font-size:14px;margin-bottom:4px}
+.genre-card small{display:block;color:var(--muted);font-size:12px}
+.genre-card .check{display:none;position:absolute;right:14px;bottom:13px;color:var(--blue2);font-size:13px;font-weight:900}
+.genre-card.selected .check{display:block}
+.actions{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.primary-btn{border:0;border-radius:12px;padding:13px 19px;background:linear-gradient(135deg,#398cf5,#2169ce);color:#fff;font-weight:800;font-size:13px;box-shadow:0 9px 22px rgba(30,105,210,.25);transition:.18s}
+.primary-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.primary-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.note{color:var(--soft);font-size:11px}
+.results{margin-top:48px;display:none}
+.results.show{display:block}
+.results-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.results-head h2{font-size:23px;margin:0 0 5px}
+.results-head p{color:var(--muted);font-size:13px;margin:0}
+.result-actions{display:flex;gap:9px;align-items:center}
+.idea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.idea-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#102440,#0c1e35);padding:18px;min-height:168px;display:flex;flex-direction:column;transition:.18s}
+.idea-card:hover{border-color:#3e78b8;transform:translateY(-2px)}
+.idea-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.idea-index{font-size:10px;color:#819bb9;font-weight:800;letter-spacing:.12em}
+.tag{font-size:9px;color:#9bc8ff;background:rgba(40,120,232,.14);border:1px solid rgba(85,165,255,.18);padding:5px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.08em}
+.idea-title{font-size:17px;line-height:1.35;letter-spacing:-.02em;margin:0 0 7px}
+.idea-translation{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 18px}
+.idea-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.text-btn{border:0;background:transparent;color:var(--blue2);font-size:11px;font-weight:800;padding:6px 0}
+.text-btn:hover{color:#fff}
+.copy-btn{border:1px solid var(--line);background:rgba(7,20,38,.35);color:#c3d3e7;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800}
+.copy-btn:hover{border-color:var(--blue2);color:#fff}
+.copy-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.detail-copy{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.footer b{font-size:15px;letter-spacing:.08em}
+.empty{border:1px dashed #315477;border-radius:16px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1}
+.loader{display:none;border:1px solid var(--line);border-radius:16px;background:#0c1e35;padding:28px;text-align:center;color:var(--muted);margin-top:14px}
+.loader.show{display:block}
+.spinner{width:27px;height:27px;border:3px solid #29496c;border-top-color:var(--blue2);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{display:none;margin-top:14px;padding:13px 15px;border-radius:12px;background:rgba(160,52,52,.13);border:1px solid rgba(231,105,105,.3);color:#ffc1c1;font-size:12px;line-height:1.5}
+.error.show{display:block}
+.detail-page{display:none;margin-top:34px}
+.detail-page.show{display:block}
+.back-btn{border:0;background:transparent;color:var(--blue2);font-weight:800;font-size:12px;padding:0;margin:0 0 20px}
+.detail-shell{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102440,#0a1b31);padding:clamp(20px,4vw,34px)}
+.detail-kicker{color:var(--blue2);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:900}
+.detail-shell h2{font-size:clamp(25px,4vw,38px);line-height:1.13;letter-spacing:-.035em;margin:10px 0 8px}
+.detail-translation{color:var(--muted);font-size:14px;margin:0 0 22px}
+.detail-copy{margin-bottom:26px}
+.detail-content{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.detail-block{padding:17px;border:1px solid rgba(76,117,160,.35);border-radius:14px;background:rgba(5,17,32,.32)}
+.detail-block.wide{grid-column:1/-1}
+.detail-block h3{font-size:12px;margin:0 0 10px;color:#dceaff}
+.detail-block p,.detail-block li{font-size:12px;line-height:1.7;color:var(--muted)}
+.detail-block p{margin:0;white-space:pre-line}
+.detail-block ul{padding-left:18px;margin:0}
+.source-list{padding-left:18px;margin:0}
+.source-list a{color:var(--blue2);text-decoration:none;overflow-wrap:anywhere}
+.source-list a:hover{text-decoration:underline}
+.status{display:inline-flex;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;background:rgba(245,198,107,.12);color:var(--yellow);border:1px solid rgba(245,198,107,.25)}
+.status.verified{background:rgba(83,214,160,.1);color:var(--green);border-color:rgba(83,214,160,.25)}
+.status.fiction{background:rgba(85,165,255,.1);color:var(--blue2);border-color:rgba(85,165,255,.25)}
+.footer{border-top:1px solid rgba(91,135,184,.18);margin-top:56px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#7188a5;font-size:10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,7,17,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{width:min(480px,100%);border:1px solid var(--line);border-radius:18px;background:#0d2038;padding:23px;box-shadow:var(--shadow)}
+.modal h2{font-size:19px;margin:0 0 7px}
+.modal p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 16px}
+.field{display:block;margin:13px 0}
+.field span{display:block;font-size:11px;font-weight:800;color:#c8d8eb;margin-bottom:7px}
+.field input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071426;color:#fff;outline:none;font-size:12px}
+.field input:focus{border-color:var(--blue2)}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.tiny{font-size:10px;color:var(--soft);line-height:1.6}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17365a;color:#fff;border:1px solid #3b6c9f;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .app{padding:16px 16px 44px}.hero{grid-template-columns:1fr;padding:32px 0 24px}.hero-art{display:none}
+ .genre-grid,.idea-grid{grid-template-columns:1fr}.genre-card{min-height:100px}
+ .results-head{align-items:start;flex-direction:column}.result-actions{width:100%}
+ .detail-content{grid-template-columns:1fr}.detail-block.wide{grid-column:auto}
+ .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brandline">by NGONTEN <span>AI</span></div>
+    <div class="top-actions"><span class="tag">CANVAS EDITION</span></div>
+  </header>
+
+  <main id="homePage">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> YOUR STORY STARTS HERE</div>
+        <h1>Find your next <em>great idea.</em></h1>
+        <p>Temukan ide konten stickman yang menarik, memancing rasa penasaran, dan punya potensi menjadi cerita singkat yang berkesan.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <svg class="stickman" viewBox="0 0 150 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="75" cy="31" r="20" fill="#F5F8FF" stroke="#2878E8" stroke-width="5"/>
+          <path d="M67 31h2m12 0h2" stroke="#071426" stroke-width="4" stroke-linecap="round"/>
+          <path d="M69 40q6 5 12 0" stroke="#071426" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M75 53v55M75 68L43 91M75 68l29-22M75 108l-22 39M75 108l25 39" stroke="#F5F8FF" stroke-width="8" stroke-linecap="round"/>
+          <path d="M75 68l29-22" stroke="#55A5FF" stroke-width="8" stroke-linecap="round"/>
+          <path d="M99 38l8-9 9 9" stroke="#55A5FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M113 15l3-7m9 15 7-3" stroke="#55A5FF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M47 93l-7 8m-5-16-7 2" stroke="#55A5FF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M100 147l8 4m-61-4-8 4" stroke="#55A5FF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M105 15c0-8 7-14 15-14s15 6 15 14-7 14-15 14h-2l-7 6 1-8c-4-3-7-7-7-12Z" fill="#2878E8"/>
+          <path d="M116 14h8m-4-4v8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div><h2>Choose your genre</h2><p>Pilih satu kategori untuk menemukan 10 ide cerita.</p></div>
+        <div class="counter">10 GENRES</div>
+      </div>
+      <div class="genre-grid" id="genreGrid"></div>
+      <div class="actions">
+        <button class="primary-btn" id="generateBtn" type="button">✦ Generate 10 Ideas</button>
+        <span class="note">AI Canvas belum dihubungkan. Aktifkan Gemini features di Canvas untuk mulai menghasilkan ide.</span>
+      </div>
+      <div class="loader" id="loader"><div class="spinner"></div><strong>Stickman sedang mencari ide...</strong><div class="tiny" style="margin-top:7px">Gemini Canvas sedang menyusun ide berdasarkan genre pilihanmu.</div></div>
+      <div class="error" id="errorBox"></div>
+    </section>
+
+    <section class="results" id="resultsSection">
+      <div class="results-head">
+        <div><h2>Your idea collection</h2><p id="resultSubtitle">10 ide untuk genre pilihanmu.</p></div>
+        <div class="result-actions">
+          <button class="ghost-btn" id="refreshBtn" type="button">↻ Refresh Ideas</button>
+        </div>
+      </div>
+      <div class="idea-grid" id="ideaGrid"></div>
+    </section>
+  </main>
+
+  <main class="detail-page" id="detailPage">
+    <button class="back-btn" id="backBtn" type="button">← Kembali ke daftar ide</button>
+    <div class="detail-shell" id="detailShell"></div>
+  </main>
+
+  <footer class="footer"><span>STICKMAN IDEA STUDIO</span><span>Made for curious minds · <b style="color:#fff">by NGONTEN <span style="color:#55a5ff">AI</span></b></span></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  FOR GEMINI CANVAS:
+  Add Gemini-powered text generation to this app by implementing the existing
+  canvasGenerateIdeas(genre) and canvasResearchIdea(idea) functions. They must return
+  the structured JSON objects described in the implementation contract at the end of this script.
+  For research requests, use the available Gemini grounding/search capability
+  and return source URLs only when they are real and retrievable.
+  Do not add API Keys, external API endpoints, or browser-side fetch calls.
+*/
+const GENRES = [
+ {en:"History & Historical Mysteries",id:"Sejarah & Misteri Sejarah",desc:"Peradaban, tokoh, peristiwa, dan misteri masa lalu.",icon:"⌛"},
+ {en:"Science & Technology",id:"Sains & Teknologi",desc:"Fenomena ilmiah, inovasi, dan cara kerja dunia.",icon:"⚛"},
+ {en:"Unusual Facts & Discoveries",id:"Fakta Unik & Penemuan Mengejutkan",desc:"Hal langka, penemuan aneh, dan fakta tak terduga.",icon:"✦"},
+ {en:"Extraordinary True Stories",id:"Kisah Nyata Luar Biasa",desc:"Pengalaman manusia dan kejadian nyata yang tidak biasa.",icon:"◈"},
+ {en:"Crime, Scams & Clever Tricks",id:"Kejahatan, Penipuan & Trik Cerdik",desc:"Kasus nyata, modus penipuan, dan strategi kriminal.",icon:"⌕"},
+ {en:"Psychology & Human Behavior",id:"Psikologi & Perilaku Manusia",desc:"Cara berpikir, kebiasaan, dan perilaku manusia.",icon:"◉"},
+ {en:"Money, Business & Economics",id:"Uang, Bisnis & Ekonomi",desc:"Bisnis, uang, keputusan ekonomi, dan kisah perusahaan.",icon:"＄"},
+ {en:"What If & Hypothetical",id:"Bagaimana Jika & Skenario Hipotetis",desc:"Eksperimen pikiran dan skenario imajinatif.",icon:"?"},
+ {en:"Survival & Extreme Situations",id:"Bertahan Hidup & Situasi Ekstrem",desc:"Kisah bertahan hidup dan kondisi ekstrem.",icon:"△"},
+ {en:"Everyday Life & Social Phenomena",id:"Kehidupan Sehari-hari & Fenomena Sosial",desc:"Hal biasa yang ternyata punya cerita menarik.",icon:"⌂"}
+];
+let selectedGenre = 0;
+let ideas = [];
+let currentIdea = null;
+let generationCount = 0;
+const $ = id => document.getElementById(id);
+
+/* GEMINI CANVAS INTEGRATION POINTS
+   Use Gemini Canvas > Add Gemini features to implement these two functions
+   with Canvas-provided Gemini capabilities. Do not add API Keys, direct
+   generativelanguage.googleapis.com fetch calls, or external credentials.
+   The integration must return structured objects matching the schemas below.
+*/
+
+function renderGenres(){
+  $("genreGrid").innerHTML = GENRES.map((g,i)=>`
+    <button class="genre-card ${i===selectedGenre?"selected":""}" data-index="${i}" type="button">
+      <div class="genre-top"><span class="genre-number">GENRE 0${i+1}</span><span class="genre-icon">${g.icon}</span></div>
+      <strong>${g.en}</strong><small>${g.id}</small><span class="check">✓ SELECTED</span>
+    </button>`).join("");
+  document.querySelectorAll(".genre-card").forEach(card=>card.addEventListener("click",()=>{
+    selectedGenre=Number(card.dataset.index);renderGenres();
+  }));
+}
+function toast(message){
+  $("toast").textContent=message;$("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),1900);
+}
+function escapeHTML(value=""){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function setLoading(on){
+  $("loader").classList.toggle("show",on);
+  $("generateBtn").disabled=on;$("refreshBtn").disabled=on;
+  $("generateBtn").textContent=on?"Generating...":"✦ Generate 10 Ideas";
+}
+function showError(message){
+  $("errorBox").textContent=message;$("errorBox").classList.add("show");
+}
+function hideError(){$("errorBox").classList.remove("show");}
+// Canvas AI bridge. Gemini Canvas must implement this function through
+// its Add Gemini features integration. It intentionally contains no API call.
+async function canvasGenerateIdeas(genre){
+  throw new Error("Fitur Gemini Canvas belum diaktifkan pada aplikasi ini. Buka aplikasi di Gemini Canvas, pilih Add Gemini features, lalu minta Canvas menghubungkan pembuatan 10 ide.");
+}
+async function canvasResearchIdea(idea){
+  throw new Error("Fitur riset Gemini Canvas belum diaktifkan pada aplikasi ini. Buka aplikasi di Gemini Canvas, pilih Add Gemini features, lalu minta Canvas menghubungkan riset ide dan pencarian sumber.");
+}
+// Prompt specifications for Gemini Canvas feature integration.
+function ideaPrompt(genre){
+ return `You are a high-quality YouTube Shorts idea researcher for stickman animated explainer/story videos. Generate exactly 10 DISTINCT content ideas for the genre "${genre.en}" (${genre.id}).
+Audience and output language: English titles with natural Indonesian translations. Ideas should be suitable for a compelling story of about 60 seconds, easy to visualize in simple stickman animation, specific, curiosity-driven, varied, factual where applicable, and not misleading clickbait. Every idea MUST include two complete title versions: title_en in English and title_id in natural Indonesian. Never leave either title blank.
+Do not write scripts, storyboards, scene breakdowns, or production briefs. Return only an ideas list.
+Avoid generic topics, repeated concepts, and superficial title rewrites. Prefer a precise event, discovery, case, question, or unusual situation.
+For What If / hypothetical ideas, make the speculative nature clear in the title or premise. Do not present fictional scenarios as real facts.
+Return valid JSON only in this schema:
+{"ideas":[{"title_en":"Concise compelling English title","title_id":"Natural Indonesian translation"}]}
+No additional keys or text.`;
+}
+async function generateIdeas(){
+  hideError();
+  setLoading(true);
+  $("resultsSection").classList.remove("show");
+  const genre=GENRES[selectedGenre];
+  try{
+    const parsed=await canvasGenerateIdeas(genre);
+    if(!Array.isArray(parsed.ideas)||parsed.ideas.length!==10)throw new Error("AI harus mengembalikan tepat 10 ide. Silakan coba lagi.");
+    ideas=parsed.ideas.slice(0,10).map((x,i)=>({
+      id:`${Date.now()}-${generationCount}-${i}`,
+      title_en:String(x.title_en||x.title||"Untitled idea").trim(),
+      title_id:String(x.title_id||x.translation_id||"").trim(),
+      genre:genre.en
+    }));
+    generationCount++;
+    renderIdeas();
+    $("resultsSection").classList.add("show");
+    $("resultSubtitle").textContent=`${ideas.length} ide baru · ${genre.en} — ${genre.id}`;
+    $("resultsSection").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){showError(err.message||"Terjadi kesalahan saat membuat ide.");}
+  finally{setLoading(false);}
+}
+function renderIdeas(){
+  $("ideaGrid").innerHTML=ideas.map((idea,i)=>`
+    <article class="idea-card">
+      <div class="idea-meta"><span class="idea-index">IDE ${String(i+1).padStart(2,"0")}</span><span class="tag">${escapeHTML(idea.genre)}</span></div>
+      <h3 class="idea-title">${escapeHTML(idea.title_en)}</h3>
+      <p class="idea-translation">${escapeHTML(idea.title_id)}</p>
+      <div class="idea-footer">
+        <button class="text-btn detail-btn" data-id="${escapeHTML(idea.id)}" type="button">View Details →</button>
+        <div class="copy-actions">
+          <button class="copy-btn" data-copy="${escapeHTML(idea.id)}" data-lang="en" type="button">▢ Copy EN</button>
+          <button class="copy-btn" data-copy="${escapeHTML(idea.id)}" data-lang="id" type="button">▢ Copy ID</button>
+        </div>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll(".detail-btn").forEach(btn=>btn.addEventListener("click",()=>openDetail(btn.dataset.id)));
+  document.querySelectorAll(".copy-btn").forEach(btn=>btn.addEventListener("click",()=>copyTitle(btn.dataset.copy,btn.dataset.lang)));
+}
+async function copyTitle(id,lang="en"){
+  const idea=ideas.find(x=>x.id===id);if(!idea)return;
+  const title=lang==="id"?idea.title_id:idea.title_en;
+  if(!title){toast("Judul bahasa Indonesia belum tersedia.");return;}
+  try{
+    await navigator.clipboard.writeText(title);
+    toast(lang==="id"?"Judul bahasa Indonesia berhasil disalin.":"Judul bahasa Inggris berhasil disalin.");
+  }catch(e){
+    const t=document.createElement("textarea");t.value=title;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();
+    toast(lang==="id"?"Judul bahasa Indonesia berhasil disalin.":"Judul bahasa Inggris berhasil disalin.");
+  }
+}
+function detailPrompt(idea){
+ return `Research and explain this proposed short-form stickman video idea: "${idea.title_en}" (Indonesian: "${idea.title_id}"). Genre: ${idea.genre}.
+Use Google Search grounding. Return valid JSON only:
+{
+ "overview":"A concise but informative story overview in Indonesian, 2-4 sentences. State the core event or question clearly.",
+ "why_interesting":"Explain the curiosity hook and why viewers may care, in Indonesian.",
+ "fact_status":"Choose exactly one: Verified, Partially Verified, Unverified, Fictional / Hypothetical",
+ "fact_check":"Explain what is known, what is uncertain, and any important caveats in Indonesian. Never claim verification unless reliable sources support the central claim. If the topic is hypothetical or fictional, clearly say it is not a real event and explain the assumptions.",
+ "visual_potential":"Explain briefly how the subject can be communicated visually in a 60-second stickman animation, in Indonesian. Do not create a storyboard or scene-by-scene script.",
+ "sources":[{"title":"Source title","url":"https://...","note":"What this source supports"}]
+}
+Prefer authoritative sources, primary sources, reputable museums, universities, government sources, established journalism, or original research. Include 2-5 real URLs where available. Do not invent URLs, citations, quotations, dates, or facts. If reliable sources cannot be found, say so and set status to Unverified. Keep the answer focused on evaluating the idea, not writing a script.`;
+}
+function normalizeStatus(status){
+ const s=String(status||"Unverified").toLowerCase();
+ if(s.includes("fiction")||s.includes("hypothetical"))return "Fictional / Hypothetical";
+ if(s.includes("verified")&&!s.includes("partially"))return "Verified";
+ if(s.includes("partial"))return "Partially Verified";
+ return "Unverified";
+}
+async function openDetail(id){
+ const idea=ideas.find(x=>x.id===id);if(!idea)return;
+ currentIdea=idea;
+ $("homePage").style.display="none";$("detailPage").classList.add("show");
+ $("detailShell").innerHTML=`<div class="detail-kicker">IDEA RESEARCH · ${escapeHTML(idea.genre)}</div><h2>${escapeHTML(idea.title_en)}</h2><p class="detail-translation">${escapeHTML(idea.title_id)}</p><div class="detail-copy"><button class="copy-btn" id="detailCopyEN">▢ Copy English Title</button><button class="copy-btn" id="detailCopyID">▢ Copy Indonesian Title</button></div><div class="loader show" id="detailLoader"><div class="spinner"></div><strong>Researching this idea...</strong><div class="tiny" style="margin-top:7px">Gemini Canvas sedang meneliti konteks dan memeriksa referensi yang relevan.</div></div><div class="error" id="detailError"></div>`;
+ $("detailCopyEN").addEventListener("click",()=>copyTitle(idea.id,"en"));
+ $("detailCopyID").addEventListener("click",()=>copyTitle(idea.id,"id"));
+ $("detailPage").scrollIntoView({behavior:"smooth",block:"start"});
+ try{
+   const parsed=await canvasResearchIdea(idea);
+   const grounding=parsed.grounding||null;
+   const status=normalizeStatus(parsed.fact_status);
+   const statusClass=status==="Verified"?"verified":status==="Fictional / Hypothetical"?"fiction":"";
+   const sources=Array.isArray(parsed.sources)?parsed.sources:[];
+   const groundingSources=(grounding?.groundingChunks||[]).map(c=>c.web).filter(w=>w?.uri);
+   const allSources=[...sources.map(s=>({title:s.title||s.url,url:s.url,note:s.note||""})),...groundingSources.map(s=>({title:s.title||s.uri,url:s.uri,note:"Sumber dari Google Search grounding"}))];
+   const unique=[...new Map(allSources.filter(s=>s.url&&/^https?:\/\//i.test(s.url)).map(s=>[s.url,s])).values()].slice(0,7);
+   $("detailShell").innerHTML=`
+    <div class="detail-kicker">IDEA RESEARCH · ${escapeHTML(idea.genre)}</div>
+    <h2>${escapeHTML(idea.title_en)}</h2><p class="detail-translation">${escapeHTML(idea.title_id)}</p>
+    <div class="detail-copy"><button class="copy-btn" id="detailCopyEN">▢ Copy English Title</button><button class="copy-btn" id="detailCopyID">▢ Copy Indonesian Title</button></div>
+    <div class="detail-content">
+      <section class="detail-block"><h3>STORY OVERVIEW</h3><p>${escapeHTML(parsed.overview||"Belum tersedia.")}</p></section>
+      <section class="detail-block"><h3>WHY IT'S INTERESTING</h3><p>${escapeHTML(parsed.why_interesting||"Belum tersedia.")}</p></section>
+      <section class="detail-block wide"><h3>FACT CHECK & STATUS</h3><p style="margin-bottom:10px"><span class="status ${statusClass}">${escapeHTML(status)}</span></p><p>${escapeHTML(parsed.fact_check||"Belum tersedia.")}</p></section>
+      <section class="detail-block"><h3>60-SECOND STORY POTENTIAL</h3><p>${escapeHTML(parsed.visual_potential||"Belum tersedia.")}</p></section>
+      <section class="detail-block"><h3>RESEARCH SOURCES</h3>${unique.length?`<ul class="source-list">${unique.map(s=>`<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.title||s.url)}</a>${s.note?`<div class="tiny">${escapeHTML(s.note)}</div>`:""}</li>`).join("")}</ul>`:`<p>Belum ditemukan sumber yang dapat ditampilkan. Perlakukan klaim sebagai belum terverifikasi.</p>`}</section>
+    </div>`;
+   $("detailCopyEN").addEventListener("click",()=>copyTitle(idea.id,"en"));
+ $("detailCopyID").addEventListener("click",()=>copyTitle(idea.id,"id"));
+ }catch(err){
+   $("detailLoader")?.classList.remove("show");
+   $("detailError").textContent=err.message||"Gagal melakukan riset ide.";
+   $("detailError").classList.add("show");
+ }
+}
+$("backBtn").addEventListener("click",()=>{
+ $("detailPage").classList.remove("show");$("homePage").style.display="block";
+ $("resultsSection").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("generateBtn").addEventListener("click",generateIdeas);
+$("refreshBtn").addEventListener("click",generateIdeas);
+renderGenres();
+/* CANVAS FEATURE IMPLEMENTATION CONTRACT
+Implement canvasGenerateIdeas(genre) using Gemini Canvas text generation.
+Return exactly { ideas: [{ title_en, title_id }, ...10 items] }. Both title_en and title_id are REQUIRED, non-empty, and must refer to the same idea. title_en must be natural, compelling English; title_id must be a faithful, natural Indonesian translation.
+Implement canvasResearchIdea(idea) using Gemini Canvas text generation and
+web research/search grounding when available. Return { overview, why_interesting,
+fact_status, fact_check, visual_potential, sources:[{title,url,note}], grounding }.
+Do not fabricate sources or claim verification without reliable evidence.
+Keep the UI and all existing styling unchanged. Never introduce an API Key.
+*/
+</script>
+</body>
+</html>
